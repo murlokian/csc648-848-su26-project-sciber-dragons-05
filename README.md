@@ -82,8 +82,6 @@ This information is used throughout the semester for communication, grading, and
 | #3 | Patricia Ann Payumo | ppayumo@sfsu.edu | tsuchiii  | chuann__  | Technical Writer, Backend | Yes |
 | #4 |Yuya Hamase |yhamase@mail.sfsu.edu |YuyaHamase |Yuya Hamase | Technical Writer, Frontend| Yes |
 | #5 | | | | | | No |
-| #6 | | | | | | No |
-| #7 | | | | | | No |
 
 ## 
 
