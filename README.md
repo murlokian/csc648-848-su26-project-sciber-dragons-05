@@ -77,7 +77,7 @@ This information is used throughout the semester for communication, grading, and
 
 | Student | Full Name | SFSU Email | GitHub Username | Discord Username | Role(s) | Contract Signed |
 |:------:|:---------:|:----------:|:---------------:|:----------------:|:------:|:---------------:|
-| #1 | | | | | Team Lead | No |
+| #1 |Dylan Teopaco|dteopaco@sfsu.edu |dy1an-nt |dy1an_n| Team Lead, Backend | Yes |
 | #2 | Rosa Melton         | rmelton@sfsu.edu | murlokian | murlokian | Database, Backend         | Yes |
 | #3 | Patricia Ann Payumo | ppayumo@sfsu.edu | tsuchiii  | chuann__  | Technical Writer, Backend | Yes |
 | #4 |Yuya Hamase |yhamase@mail.sfsu.edu |YuyaHamase |Yuya Hamase | Technical Writer, Frontend| Yes |
