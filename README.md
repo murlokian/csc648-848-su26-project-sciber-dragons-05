@@ -80,7 +80,7 @@ This information is used throughout the semester for communication, grading, and
 | #1 | | | | | Team Lead | No |
 | #2 | Rosa Melton         | rmelton@sfsu.edu | murlokian | murlokian | Database, Backend         | Yes |
 | #3 | Patricia Ann Payumo | ppayumo@sfsu.edu | tsuchiii  | chuann__  | Technical Writer, Backend | Yes |
-| #4 | | | | | | No |
+| #4 |Yuya Hamase |yhamase@mail.sfsu.edu |YuyaHamase |Yuya Hamase | Technical Writer, Frontend| Yes |
 | #5 | | | | | | No |
 | #6 | | | | | | No |
 | #7 | | | | | | No |
