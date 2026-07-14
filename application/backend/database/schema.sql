@@ -411,7 +411,7 @@ CREATE TABLE IF NOT EXISTS `VoyaGoDB`.`Expense` (
   `expense_id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `budget_id` INT UNSIGNED NOT NULL,
   `itinerary_item_id` INT UNSIGNED NOT NULL,
-  `paid_by_traveler_id` INT UNSIGNED NOT NULL DEFAULT 0,
+  `paid_by_traveler_id` INT UNSIGNED NULL DEFAULT NULL,
   `description` VARCHAR(255) NOT NULL,
   `amount` DECIMAL(10,2) NOT NULL,
   `currency_code` CHAR(3) NOT NULL,
