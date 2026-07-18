@@ -1,40 +1,63 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8" /> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> 
+    <title>VoyaGo</title> 
+    <link rel="preconnect" href="https://fonts.googleapis.com"> 
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+    <link href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Lustria&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="./index.css" /> 
+</head> 
+<body> 
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VoyaGo</title>
+    <!-- Audio background tracker --> 
+    <audio id="bg-music" loop> 
+        <source src="/assets/inflight.mp3" type="audio/mpeg"> 
+        Your browser does not support the audio element.
+    </audio> 
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bacasime+Antique&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Lustria&display=swap"
-    rel="stylesheet">
+    <header class="main"> 
+        <div class="overlay"></div> 
+        <div class="center-logo"> 
+            <a href="./index.html"> 
+                <img src="/assets/Voyago-logo-hero.png" alt="VoyaGo Logo"> 
+            </a> 
+            <h2>Travel Planner</h2> 
+            <a href="./SignUp.html" class="button-learn-more">Let's Explore!</a> 
+        </div> 
+    </header> 
 
-  <link rel="stylesheet" href="./index.css" />
-</head>
+    <!-- MANDATORY SCRIPT: This tells the browser to start the music on the user's first click -->
+    <script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', () => {
+            const music = document.getElementById('bg-music');
+            
+            // Set sound to a subtle, comfortable ambient background level (20% volume)
+            if (music) {
+                music.volume = 0.20; 
+            }
 
-<body>
-  /* Audio background */
-<audio id="bg-music" loop>
-  <source src="/assets/Alegend - In Flight.mp3" type="audio/mpeg">
-  Your browser does not support the audio element.
-</audio>
+            const playAudioOnFirstClick = () => {
+                if (music) {
+                    music.play()
+                        .then(() => {
+                            console.log("Ambient music track activated successfully.");
+                            // Remove listeners so it doesn't execute repeatedly on later clicks
+                            document.removeEventListener('click', playAudioOnFirstClick);
+                            document.removeEventListener('keydown', playAudioOnFirstClick);
+                        })
+                        .catch(err => {
+                            console.warn("Autoplay block handled safely:", err);
+                        });
+                }
+            };
 
-  <header class="main">
-    <div class="overlay"></div>
+            // Triggers audio playback as soon as the user clicks or presses a key anywhere on screen
+            document.addEventListener('click', playAudioOnFirstClick);
+            document.addEventListener('keydown', playAudioOnFirstClick);
+        });
+    </script>
 
-    <div class="center-logo">
-      <a href="./index.html">
-        <img src="public/assets/Voyago-logo-hero.png" alt="VoyaGo Logo">
-      </a>
-
-      <h2>Travel Planner</h2>
-
-      <a href="./SignUp.html" class="button-learn-more">Let's Explore!</a>
-    </div>
-  </header>
-</body>
-
+</body> 
 </html>
