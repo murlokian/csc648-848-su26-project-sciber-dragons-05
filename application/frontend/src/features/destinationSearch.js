@@ -6,12 +6,37 @@ export function initDestinationSearch() {
   const suggestionsList = document.getElementById("destination_suggestions");
   const nextBtn = document.querySelector(".next_btn");
   const validationMessage = document.getElementById("destination_validation");
+<<<<<<< Updated upstream
+=======
+  
+  // UI State reference connectors
+  const spinner = document.getElementById("search_spinner");
+  const errorContainer = document.getElementById("search_error_container");
+  const errorText = document.getElementById("search_error_text");
+  const retryBtn = document.getElementById("search_retry_btn");
+>>>>>>> Stashed changes
 
   if (!searchInput || !suggestionsList || !nextBtn) return;
 
   let searchTimeout;
   let currentResults = [];
 
+<<<<<<< Updated upstream
+=======
+  function showSpinner() { if (spinner) spinner.classList.remove("hidden"); }
+  function hideSpinner() { if (spinner) spinner.classList.add("hidden"); }
+
+  function displayErrorState(message) {
+    if (!errorContainer || !errorText) return;
+    errorText.textContent = message;
+    errorContainer.classList.remove("hidden");
+  }
+
+  function clearErrorState() {
+    if (errorContainer) errorContainer.classList.add("hidden");
+  }
+
+>>>>>>> Stashed changes
   function findExactDestination(value, destinations = currentResults) {
     const normalizedValue = normalizeDestinationName(value);
     return destinations.find((destination) => normalizeDestinationName(destination.name) === normalizedValue) || null;
@@ -25,7 +50,11 @@ export function initDestinationSearch() {
   function setNextDestination(destination) {
     nextBtn.href = `Budget.html?destination=${encodeURIComponent(destination.name)}`;
     nextBtn.classList.remove("disabled");
+<<<<<<< Updated upstream
     nextBtn.removeAttribute("aria-disabled");
+=======
+    nextBtn.setAttribute("aria-disabled", "false");
+>>>>>>> Stashed changes
     setValidationMessage("");
   }
 
@@ -48,7 +77,11 @@ export function initDestinationSearch() {
       setNextDestination(destination);
       return destination;
     }
+<<<<<<< Updated upstream
     disableNext(showMessage ? "Please choose a destination from the suggestions." : "");
+=======
+    disableNext(showMessage ? "Please choose a destination from the database suggestions." : "");
+>>>>>>> Stashed changes
     return null;
   }
 
@@ -66,6 +99,7 @@ export function initDestinationSearch() {
         setNextDestination(destination);
         return destination;
       }
+<<<<<<< Updated upstream
       disableNext(showMessage ? "Please choose a destination from the suggestions." : "");
       return null;
     } catch (error) {
@@ -79,6 +113,11 @@ export function initDestinationSearch() {
         return destination;
       }
       disableNext(showMessage ? "Please choose a destination from the suggestions." : "");
+=======
+      disableNext(showMessage ? "Please choose a destination from the database suggestions." : "");
+      return null;
+    } catch (error) {
+>>>>>>> Stashed changes
       return null;
     }
   }
@@ -89,6 +128,7 @@ export function initDestinationSearch() {
   }
 
   async function loadSuggestions(query) {
+<<<<<<< Updated upstream
     try {
       const results = await fetchDestinationSuggestions(query);
       if (results.length > 0) {
@@ -106,6 +146,32 @@ export function initDestinationSearch() {
       console.warn("Backend 500 error intercepted. Loading inline seed fallback array instead.");
       
       // Client side text filtering loop targeting local fallback memory storage
+=======
+    showSpinner();
+    clearErrorState();
+    setValidationMessage("");
+
+    try {
+      const results = await fetchDestinationSuggestions(query);
+      hideSpinner();
+
+      if (results.length > 0) {
+        currentResults = results;
+        showSuggestions(results);
+        return;
+      }
+      
+      let popular = [];
+      try { popular = await fetchPopularDestinations(); } catch (error) { popular = []; }
+      currentResults = popular;
+      showSuggestions(popular, `No matches for "${query}" — popular destinations:`);
+
+    } catch (error) {
+      hideSpinner();
+      console.warn("Backend 500 error intercepted. Loading inline destinationDetails seed array.");
+      
+      // FALLBACK COUPLING: Query the client side seed array when database errors trigger
+>>>>>>> Stashed changes
       const seedArray = window.destinationDetails || [];
       const normalizedQuery = query.toLowerCase().trim();
       const localMatches = seedArray.filter(dest => 
@@ -121,6 +187,12 @@ export function initDestinationSearch() {
         currentResults = fallbackPopular;
         showSuggestions(fallbackPopular, "Popular destinations:");
       }
+<<<<<<< Updated upstream
+=======
+      
+      // Unhide the visible error notification to let the user know the backend hit a snag
+      displayErrorState("⚠️ Search server is currently running offline.");
+>>>>>>> Stashed changes
     }
   }
 
@@ -133,12 +205,17 @@ export function initDestinationSearch() {
     if (headerMessage) {
       const header = document.createElement("li");
       header.className = "suggestion-header";
+<<<<<<< Updated upstream
       header.style.cssText = "padding: 8px 12px; color: #555; font-size: 13px; font-weight: bold; background: #eee; list-style: none;";
+=======
+      header.style.cssText = "padding: 8px 12px; color: #777; font-size: 13px; font-weight: bold; background: #eee; list-style: none;";
+>>>>>>> Stashed changes
       header.textContent = headerMessage;
       suggestionsList.appendChild(header);
     }
     destinations.forEach((destination) => {
       const item = document.createElement("li");
+<<<<<<< Updated upstream
       item.style.cssText = "padding: 12px; cursor: pointer; list-style: none; color: #222; background: #fff; border-bottom: 1px solid #eee; font-weight: bold;";
       
       const name = document.createElement("div");
@@ -161,6 +238,34 @@ export function initDestinationSearch() {
     suggestionsList.style.display = "block";
   }
 
+=======
+      item.className = "suggestion-li-item"; 
+
+      const name = document.createElement("div");
+      name.className = "suggestion-name";
+      name.textContent = destination.name;
+
+      const detailsElement = document.createElement("div");
+      detailsElement.className = "suggestion-details";
+      const details = [destination.locationName, destination.countryName].filter(Boolean).join(", ");
+      detailsElement.textContent = details;
+
+      item.appendChild(name);
+      item.appendChild(detailsElement);
+
+      item.addEventListener("click", () => {
+        searchInput.value = destination.name;
+        currentResults = [destination]; 
+        setNextDestination(destination);
+        hideSuggestions();
+      });
+      
+      suggestionsList.appendChild(item);
+    });
+    suggestionsList.style.display = "block";
+  }
+
+>>>>>>> Stashed changes
   disableNext("");
 
   searchInput.addEventListener("input", () => {
@@ -168,9 +273,14 @@ export function initDestinationSearch() {
     clearTimeout(searchTimeout);
     currentResults = [];
     disableNext("");
+    clearErrorState();
 
     if (query.length < 1) {
       hideSuggestions();
+<<<<<<< Updated upstream
+=======
+      hideSpinner();
+>>>>>>> Stashed changes
       return;
     }
 
@@ -179,14 +289,28 @@ export function initDestinationSearch() {
         await loadSuggestions(query);
         validateDestination(false);
       } catch (error) {
+<<<<<<< Updated upstream
         const seedArray = window.destinationDetails || [];
         const localMatches = seedArray.filter(dest => dest.name.toLowerCase().includes(query.toLowerCase()));
         currentResults = localMatches;
         showSuggestions(localMatches, `Suggestions for "${query}":`);
+=======
+        // Handled internally inside loadSuggestions()
+>>>>>>> Stashed changes
       }
     }, 250);
   });
 
+<<<<<<< Updated upstream
+=======
+  if (retryBtn) {
+    retryBtn.addEventListener("click", () => {
+      const query = searchInput.value.trim();
+      if (query) loadSuggestions(query);
+    });
+  }
+
+>>>>>>> Stashed changes
   searchInput.addEventListener("blur", () => {
     setTimeout(() => {
       validateDestination(Boolean(searchInput.value.trim()));
