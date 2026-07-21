@@ -93,52 +93,55 @@ export function initDestinationSearch() {
   }
 
   function hideSuggestions() {
-    suggestionsList.style.display = "none";
-    suggestionsList.innerHTML = "";
-  }
+  suggestionsList.classList.add("hidden");
+  suggestionsList.innerHTML = "";
+}
+
 
   async function loadSuggestions(query) {
-    showSpinner();
-    clearErrorState();
-    setValidationMessage("");
-    try {
-      const results = await fetchDestinationSuggestions(query);
-      hideSpinner();
-      if (results.length > 0) {
-        currentResults = results;
-        showSuggestions(results);
-        return;
-      }
-      
-      let popular = [];
-      try { popular = await fetchPopularDestinations(); } catch (error) { popular = []; }
-      currentResults = popular;
-      showSuggestions(popular, `No matches for "${query}" — popular destinations:`);
-    } catch (error) {
-      hideSpinner();
-      console.warn("Backend 500 error intercepted. Loading inline destinationDetails seed array.");
-      
-      // FALLBACK COUPLING: Query the client side seed array when database errors trigger
-      const seedArray = window.destinationDetails || [];
-      const normalizedQuery = query.toLowerCase().trim();
-      const localMatches = seedArray.filter(dest =>
-        dest.name.toLowerCase().includes(normalizedQuery)
-      );
-      
-      currentResults = localMatches;
-      
-      if (localMatches.length > 0) {
-        showSuggestions(localMatches, `Suggestions for "${query}":`);
-      } else {
-        const fallbackPopular = seedArray.slice(0, 5);
-        currentResults = fallbackPopular;
-        showSuggestions(fallbackPopular, "Popular destinations:");
-      }
-      
-      // Unhide the visible error notification to let the user know the backend hit a snag
-      displayErrorState("⚠ Search server is currently running offline.");
+  showSpinner();
+  clearErrorState();
+  setValidationMessage("");
+  try {
+    const results = await fetchDestinationSuggestions(query);
+    hideSpinner();
+    if (results.length > 0) {
+      currentResults = results;
+      showSuggestions(results);
+      return;
     }
+    
+    let popular = [];
+    try { popular = await fetchPopularDestinations(); } catch (error) { popular = []; }
+    currentResults = popular;
+    showSuggestions(popular, `No matches for "${query}" — popular destinations:`);
+  } catch (error) {
+    hideSpinner();
+    console.warn("Backend 500 error intercepted. Loading inline destinationDetails seed array.");
+    
+    // Query the client side seed array when database errors trigger
+    const seedArray = window.destinationDetails || [];
+    const normalizedQuery = query.toLowerCase().trim();
+    const localMatches = seedArray.filter(dest =>
+      dest.name.toLowerCase().includes(normalizedQuery)
+    );
+    
+    currentResults = localMatches;
+    
+    // call showSuggestions here so the fallback items actually render
+    if (localMatches.length > 0) {
+      showSuggestions(localMatches, `Suggestions for "${query}":`);
+    } else {
+      const fallbackPopular = seedArray.slice(0, 5);
+      currentResults = fallbackPopular;
+      showSuggestions(fallbackPopular, "Popular destinations:");
+    }
+    
+    // Unhide the visible error notification to let the user know the backend hit a snag
+    displayErrorState("⚠ Search server is currently running offline.");
   }
+}
+
 
   function showSuggestions(destinations, headerMessage = "") {
     suggestionsList.innerHTML = "";
@@ -177,7 +180,7 @@ export function initDestinationSearch() {
       
       suggestionsList.appendChild(item);
     });
-    suggestionsList.style.display = "block";
+    suggestionsList.classList.remove("hidden");
   }
 
   disableNext("");

@@ -72,21 +72,23 @@
     .step.active { background:linear-gradient(110deg,#c8ffe1,#83b1ff);font-weight:900;text-decoration:underline;font-size:18px; }
     @media(max-width:760px){.topbar{height:82px;padding:8px 14px;gap:12px}.brand{width:92px;height:68px}.home-link span{display:none}.entry-card{padding:28px 20px;border-radius:42px}.visual-row{gap:18px}.globe{width:210px;height:210px}.summary-card{width:min(280px,80vw);min-height:220px;border-radius:45px;position:relative;right:auto;top:auto;margin-top:20px}.summary-connector{display:none}.entry-primary{flex-direction:column;align-items:center;gap:10px}.destination-search{width:100%}#dest_search{font-size:17px;letter-spacing:2px}.progress{gap:8px}.step{font-size:11px;letter-spacing:0}.step.active{font-size:12px}}
   
- .suggestions { 
-   background: rgba(255, 255, 255, 0.98) !important; /* Forces a solid white background contrast */
-   color: #111 !important;
-   list-style: none;
-   padding: 0;
-   margin: 4px 0 0;
-   border-radius: 8px;
-   max-height: 220px;
-   overflow-y: auto;
-   position: absolute;
-   width: 100%;
-   z-index: 150;
-   box-shadow: 0 12px 28px rgba(0,0,0,0.35);
-   border: 1px solid rgba(0,0,0,0.1);
- }
+.suggestions { 
+ display: block !important;
+ background: rgba(255, 255, 255, 0.98) !important; 
+ color: #111 !important;
+ list-style: none;
+ padding: 0;
+ margin: 4px 0 0;
+ border-radius: 8px;
+ max-height: 220px;
+ overflow-y: auto;
+ position: absolute;
+ width: 100%;
+ z-index: 150;
+ box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+ border: 1px solid rgba(0,0,0,0.1);
+}
+
  .suggestion-li-item {
    padding: 12px 16px;
    cursor: pointer;
@@ -128,16 +130,16 @@
         <div class="entry-primary">
           <div class="destination-search">
    <!-- Relative box layout wraps input fields safely -->
-   <div style="position: relative; display: flex; align-items: center; width: 100%;">
-     <input type="text" id="dest_search" placeholder="Enter Destination" autocomplete="off" aria-describedby="destination_validation" style="width: 100%;">
-   </div>
-   
-   <!-- Loading bar dispayes outside textbox -->
-   <div id="search_spinner" class="search-spinner hidden"></div>
-   
-   <ul id="destination_suggestions" class="suggestions hidden"></ul>
-   <p id="destination_validation" class="validation-message" aria-live="polite"></p>
- </div>
+   <div class="destination-search" style="position: relative;">
+  <!-- Relative box layout wraps input fields safely -->
+  <div style="position: relative; display: flex; align-items: center; width: 100%;">
+    <input type="text" id="dest_search" placeholder="Enter Destination" autocomplete="off" aria-describedby="destination_validation" style="width: 100%;">
+  </div>
+  
+  <ul id="destination_suggestions" class="suggestions hidden"></ul>
+  <p id="destination_validation" class="validation-message" aria-live="polite"></p>
+</div>
+
           <button id="view_summary" class="view-summary" type="button">View Summary</button>
         </div>
         <a class="next_btn disabled" href="#" aria-disabled="true">NEXT</a>
