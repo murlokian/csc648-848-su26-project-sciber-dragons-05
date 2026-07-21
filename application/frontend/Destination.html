@@ -4,51 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Destination Entry | VoyaGo</title>
-<<<<<<< Updated upstream
-  <!-- Font Awesome for navigation icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="VoyaGo.css">
-</head>
-<body class="DataEntryBackground destination-page">
-  <nav class="navbar" aria-label="Main navigation">
-    <a href="./index.html" class="nav-logo">
-      <img src="public/assets/Voyago-logo.png" alt="VoyaGo Logo">
-    </a>
-    <div class="search-box">
-      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="text" placeholder="Search destinations, activities, documents..." aria-label="Search VoyaGo" />
-    </div>
-    <div class="nav-links">
-      <a href="./Home.html">
-        <i class="fa-solid fa-house" aria-hidden="true"></i> Home
-      </a>
-      <a href="./Dashboard.html">
-        <i class="fa-solid fa-table-cells" aria-hidden="true"></i> Dashboard
-      </a>
-      <a href="./Trips.html" class="active" aria-current="page">
-        <i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i> Trips
-      </a>
-      <a href="./Currency.html">
-        <i class="fa-solid fa-dollar-sign" aria-hidden="true"></i> Currency
-      </a>
-      <a href="./Documents.html">
-        <i class="fa-regular fa-folder-open" aria-hidden="true"></i> Documents
-      </a>
-      <div class="user-menu">
-        <button type="button" class="user-link" aria-haspopup="true" aria-expanded="false">
-          <span class="profile-circle">
-            <i class="fa-solid fa-user" aria-hidden="true"></i>
-          </span> DZ <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
-        </button>
-        <div class="user-dropdown" hidden>
-          <a href="./Profile.html"><i class="fa-regular fa-user" aria-hidden="true"></i> My Profile</a>
-          <a href="./Notifications.html"><i class="fa-regular fa-bell" aria-hidden="true"></i> Notifications</a>
-          <a href="./about.html"><i class="fa-regular fa-circle-question" aria-hidden="true"></i> About</a>
-          <a href="./LogIn.html"><i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i> Log Out</a>
-        </div>
-      </div>
-    </div>
-=======
   <link rel="stylesheet" href="VoyaGo.css">
   <style>
     :root { --navy:#032f43; --blue:#28a8ea; --orange:#ff7420; --glass:rgba(8,24,36,.72); }
@@ -160,7 +115,6 @@
   <nav class="topbar" aria-label="Main navigation">
     <img class="brand" src="/assets/Voyago-logo.png" alt="VoyaGo">
     <a class="home-link" href="Home.html" aria-label="Go to VoyaGo home"><i class="home-icon" aria-hidden="true"></i><span>Home</span></a>
->>>>>>> Stashed changes
   </nav>
   <main>
     <section class="entry-card" aria-labelledby="page_title">
@@ -173,12 +127,6 @@
       <div class="entry-controls">
         <div class="entry-primary">
           <div class="destination-search">
-<<<<<<< Updated upstream
-            <input type="text" id="dest_search" placeholder="Enter Destination" autocomplete="off" aria-describedby="destination_validation">
-            <ul id="destination_suggestions" class="suggestions" style="display: none;"></ul>
-            <p id="destination_validation" class="validation-message" aria-live="polite"></p>
-          </div>
-=======
    <!-- Relative box layout wraps input fields safely -->
    <div style="position: relative; display: flex; align-items: center; width: 100%;">
      <input type="text" id="dest_search" placeholder="Enter Destination" autocomplete="off" aria-describedby="destination_validation" style="width: 100%;">
@@ -190,7 +138,6 @@
    <ul id="destination_suggestions" class="suggestions hidden"></ul>
    <p id="destination_validation" class="validation-message" aria-live="polite"></p>
  </div>
->>>>>>> Stashed changes
           <button id="view_summary" class="view-summary" type="button">View Summary</button>
         </div>
         <a class="next_btn disabled" href="#" aria-disabled="true">NEXT</a>
@@ -201,63 +148,6 @@
   
   <script type="module" src="src/main.js"></script>
   <script>
-<<<<<<< Updated upstream
-    // Local memory fallback dataset exposed globally on the window context
-    window.destinationDetails = [
-      { id: 1, name: 'New York City', locationName: 'Manhattan', countryName: 'United States', lat: 40.7831, lon: -73.9712, summary: 'Manhattan is the cultural and financial heart of New York City, home to Central Park, Times Square, Broadway, and world-famous museums.', notes: 'Expect heavy pedestrian traffic and extensive walking. Public transportation is the easiest way to navigate Manhattan.' },
-      { id: 2, name: 'San Francisco', locationName: 'Golden Gate Bridge', countryName: 'United States', lat: 37.8199, lon: -122.4783, summary: 'The Golden Gate Bridge is San Francisco\'s most recognizable landmark, offering scenic walking paths, panoramic bay views, and access to nearby parks.', notes: 'Bring a jacket regardless of season, as the bridge is often windy and cool. Watch for bicycle traffic on pedestrian paths.' },
-      { id: 3, name: 'Tokyo', locationName: 'Shibuya Crossing', countryName: 'Japan', lat: 35.6595, lon: 139.7005, summary: 'Shibuya Crossing is one of the busiest pedestrian intersections in the world, surrounded by shopping, restaurants, nightlife, and entertainment.', notes: 'Crowds are heaviest during evenings and weekends. Keep personal belongings secure in busy areas.' },
-      { id: 4, name: 'Kyoto', locationName: 'Fushimi Inari Taisha', countryName: 'Japan', lat: 34.9671, lon: 135.7727, summary: 'Fushimi Inari Taisha is famous for thousands of vibrant red torii gates leading up Mount Inari, making it one of Kyoto\'s most iconic shrines.', notes: 'Wear comfortable walking shoes since the full shrine trail involves steep uphill walking.' },
-      { id: 5, name: 'Paris', locationName: 'Eiffel Tower', countryName: 'France', lat: 48.8584, lon: 2.2945, summary: 'The Eiffel Tower offers panoramic views of Paris from multiple observation decks and is one of the world\'s most visited monuments.', notes: 'Reserve tickets in advance whenever possible to reduce wait times during peak travel seasons.' }
-    ];
-
-    const normalize = value => value.trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-    
-    function positionSummaryConnector(globe, card, connector, latitude, longitude) {
-      const row = document.querySelector('.visual-row');
-      const rowRect = row.getBoundingClientRect();
-      const globeRect = globe.getBoundingClientRect();
-      const cardRect = card.getBoundingClientRect();
-      const globeCenterX = globeRect.left - rowRect.left + (globeRect.width / 2);
-      const endY = cardRect.top - rowRect.top + (cardRect.height / 2);
-      const startX = globeCenterX;
-      const startY = globeRect.top - rowRect.top + ((90 - Math.max(-90, Math.min(90, latitude))) / 180) * globeRect.height - 2;
-      const endX = cardRect.left - rowRect.left + 2;
-      const deltaX = endX - startX;
-      const deltaY = endY - (startY + 2);
-      connector.style.setProperty('--connector-x', `${startX}px`);
-      connector.style.setProperty('--connector-y', `${startY}px`);
-      connector.style.setProperty('--connector-length', `${Math.hypot(deltaX, deltaY)}px`);
-      connector.style.setProperty('--connector-angle', `${Math.atan2(deltaY, deltaX) * 180 / Math.PI}deg`);
-    }
-    
-    document.getElementById('view_summary').addEventListener('click', () => {
-      const input = document.getElementById('dest_search');
-      const match = window.destinationDetails.find(item => normalize(item.name) === normalize(input.value));
-      if (!match) {
-        document.getElementById('destination_validation').textContent = 'Please choose a destination from the suggestions.';
-        input.focus();
-        return;
-      }
-      const globe = document.getElementById('globe');
-      const texture = document.getElementById('globe_texture');
-      const card = document.getElementById('summary_card');
-      const connector = document.getElementById('summary_connector');
-      card.classList.remove('visible'); 
-      connector.classList.remove('visible'); 
-      globe.classList.add('spinning');
-      setTimeout(() => {
-        globe.classList.remove('spinning');
-        const longitudeOffset = 142.5 - ((match.lon + 180) / 360) * 570;
-        texture.style.backgroundPosition = `${Math.round(longitudeOffset)}px center`;
-        document.getElementById('summary_title').textContent = match.name;
-        document.getElementById('summary_text').textContent = match.summary;
-        document.getElementById('summary_notes').textContent = match.notes;
-        card.classList.add('visible');
-        positionSummaryConnector(globe, card, connector, match.lat, match.lon);
-        connector.classList.add('visible');
-      }, 1450);
-=======
     const destinationDetails = [
       [1,'New York City',40.7831,-73.9712,'Manhattan is the cultural and financial heart of New York City, home to Central Park, Times Square, Broadway, and world-famous museums.','Expect heavy pedestrian traffic and extensive walking. Public transportation is the easiest way to navigate Manhattan.'],
       [2,'San Francisco',37.8199,-122.4783,'The Golden Gate Bridge is San Francisco’s most recognizable landmark, offering scenic walking paths, panoramic bay views, and access to nearby parks.','Bring a jacket regardless of season; the bridge is often windy and cool.'],
@@ -325,7 +215,6 @@
       setTimeout(()=>{globe.classList.remove('spinning');
       if (spinner) spinner.classList.add('hidden'); // HIDE SPINNER WHEN DATA ARRIVES
       const longitudeOffset=142.5-((match.lon+180)/360)*570;texture.style.backgroundPosition=`${Math.round(longitudeOffset)}px center`;document.getElementById('summary_title').textContent=match.name;document.getElementById('summary_text').textContent=match.summary;document.getElementById('summary_notes').textContent=match.notes;card.classList.add('visible');positionSummaryConnector(globe,card,connector,match.lat,match.lon);connector.classList.add('visible');},1450);
->>>>>>> Stashed changes
     });
   </script>
 </body>
