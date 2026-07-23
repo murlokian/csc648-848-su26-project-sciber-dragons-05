@@ -27,7 +27,7 @@ body {
 
   background-image:
     linear-gradient(rgba(5, 22, 42, 0.25), rgba(5, 22, 42, 0.45)),
-    url("public/assets/mountains-bg.jpg");
+    url("./public/assets/backgrounds/mountains-bg.jpg");
 
   background-size: cover;
   background-position: center;

@@ -282,7 +282,7 @@
     }
 
     .DataEntryBackground{
-            background-image: url('public/assets/Data-Entry-Background.png'); 
+            background-image: url('./public/assets/backgrounds/data-entry-bg.png'); 
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center;
@@ -295,7 +295,7 @@
     }
 
     .ItineraryBackground{
-            background-image: url('public/assets/Itinerary-background.png'); 
+            background-image: url('./public/assets/backgrounds/itinerary-bg.png'); 
             background-repeat: no-repeat;
             background-size: cover;
             background-position: center;
@@ -513,12 +513,12 @@
     body.destination-page .home-icon::after { content:''; position:absolute; bottom:0; left:19px; width:11px; height:20px; background:var(--navy); }
     body.destination-page main { min-height:calc(100vh - 88px); padding:22px; display:grid; place-items:center; }
     body.destination-page .entry-card { width:min(986px,calc(100vw - 40px)); min-height:708px; padding:38px 52px 28px; border:5px solid rgba(126,161,179,.42); border-radius:72px; background:rgba(4,18,31,.64); box-shadow:0 30px 70px rgba(0,0,0,.42),inset 0 0 60px rgba(105,186,227,.10); backdrop-filter:blur(7px); position:relative; overflow:hidden; isolation:isolate; }
-    body.destination-page .entry-card::before { content:''; position:absolute; inset:-10px; z-index:-2; background:url('public/assets/Data-Entry-Background.png') center/cover; filter:blur(4px); transform:scale(1.035); }
+    body.destination-page .entry-card::before { content:''; position:absolute; inset:-10px; z-index:-2; background:url('./public/assets/backgrounds/data-entry-bg.png') center/cover; filter:blur(4px); transform:scale(1.035); }
     body.destination-page .entry-card::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(rgba(5,32,48,.48),rgba(5,12,24,.72)); }
     body.destination-page .visual-row { min-height:365px; position:relative; display:grid; place-items:center; }
     body.destination-page .globe-stage { display:grid; place-items:center; perspective:900px; }
     body.destination-page .globe { width:285px; height:285px; border-radius:50%; position:relative; overflow:hidden; background:#041d3a; box-shadow:inset -38px -20px 52px rgba(0,0,18,.86),inset 13px 7px 22px rgba(154,229,255,.32),0 24px 42px rgba(0,0,0,.7),0 0 34px rgba(62,191,255,.32); transform:none; }
-    body.destination-page .globe-texture { position:absolute; inset:0; border-radius:50%; background-image:url('public/assets/earth-equirectangular.png'); background-repeat:repeat-x; background-size:auto 100%; background-position:0 center; transition:background-position 1.35s cubic-bezier(.16,.82,.22,1); will-change:background-position; }
+    body.destination-page .globe-texture { position:absolute; inset:0; border-radius:50%; background-image:url('./public/assets/elements/earth-equirectangular.png'); background-repeat:repeat-x; background-size:auto 100%; background-position:0 center; transition:background-position 1.35s cubic-bezier(.16,.82,.22,1); will-change:background-position; }
     body.destination-page .globe::before { content:'';position:absolute;z-index:3;inset:0;border-radius:50%;background:radial-gradient(circle at 27% 20%,rgba(255,255,255,.34),transparent 23%),radial-gradient(circle at 48% 46%,transparent 42%,rgba(0,5,20,.16) 65%,rgba(0,3,15,.74) 100%),linear-gradient(103deg,rgba(141,227,255,.12),transparent 42%,rgba(0,4,20,.35) 76%);box-shadow:inset 0 0 0 2px rgba(151,226,255,.58),inset -15px -4px 28px rgba(0,0,18,.42);pointer-events:none; }
     body.destination-page .globe::after { content:'';position:absolute;z-index:4;inset:3px;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(151,235,255,.09) 28px 29px),repeating-linear-gradient(90deg,transparent 0 31px,rgba(151,235,255,.07) 32px 33px);mix-blend-mode:screen;pointer-events:none; }
     body.destination-page .globe.spinning .globe-texture { animation:spin 1s linear infinite; }
@@ -561,7 +561,7 @@
     body.budget-page .home-icon::after { content:''; position:absolute; bottom:0; left:19px; width:11px; height:20px; background:var(--navy); }
     body.budget-page main { min-height:calc(100vh - 88px); padding:52px 22px; display:grid; place-items:center; }
     body.budget-page .budget-card { width:min(986px,calc(100vw - 40px)); min-height:650px; padding:96px 52px 28px; border:5px solid rgba(126,161,179,.42); border-radius:72px; background:rgba(4,18,31,.64); box-shadow:0 30px 70px rgba(0,0,0,.42),inset 0 0 60px rgba(105,186,227,.1); backdrop-filter:blur(7px); position:relative; overflow:hidden; isolation:isolate; text-align:center; }
-    body.budget-page .budget-card::before { content:''; position:absolute; inset:-10px; z-index:-2; background:url('public/assets/Data-Entry-Background.png') center/cover; filter:blur(4px); transform:scale(1.035); }
+    body.budget-page .budget-card::before { content:''; position:absolute; inset:-10px; z-index:-2; background:url('./public/assets/backgrounds/data-entry-bg.png') center/cover; filter:blur(4px); transform:scale(1.035); }
     body.budget-page .budget-card::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(rgba(5,32,48,.48),rgba(5,12,24,.72)); }
     body.budget-page .budget-card h1 { margin:0 0 54px; font-size:32px; font-style:italic; letter-spacing:7px; }
     body.budget-page .budget-control { width:min(650px,80vw); margin:0 auto; }
@@ -599,7 +599,7 @@
     body.interest-page .home-icon::after { content:''; position:absolute; bottom:0; left:19px; width:11px; height:20px; background:var(--navy); }
     body.interest-page main { min-height:calc(100vh - 88px); padding:52px 22px; display:grid; place-items:center; }
     body.interest-page .budget-card { width:min(986px,calc(100vw - 40px)); min-height:650px; padding:96px 52px 28px; border:5px solid rgba(126,161,179,.42); border-radius:72px; background:rgba(4,18,31,.64); box-shadow:0 30px 70px rgba(0,0,0,.42),inset 0 0 60px rgba(105,186,227,.1); backdrop-filter:blur(7px); position:relative; overflow:hidden; isolation:isolate; text-align:center; }
-    body.interest-page .budget-card::before { content:''; position:absolute; inset:-10px; z-index:-2; background:url('public/assets/Data-Entry-Background.png') center/cover; filter:blur(4px); transform:scale(1.035); }
+    body.interest-page .budget-card::before { content:''; position:absolute; inset:-10px; z-index:-2; background:url('./public/assets/backgrounds/data-entry-bg.png') center/cover; filter:blur(4px); transform:scale(1.035); }
     body.interest-page .budget-card::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(rgba(5,32,48,.48),rgba(5,12,24,.72)); }
     body.interest-page .budget-card h1 { margin:0 0 54px; font-size:32px; font-style:italic; letter-spacing:7px; }
     body.interest-page .budget-control { width:min(650px,80vw); margin:0 auto; }
@@ -645,7 +645,7 @@
     body.others-page .home-icon::after { content:''; position:absolute; bottom:0; left:19px; width:11px; height:20px; background:var(--navy); }
     body.others-page main { min-height:calc(100vh - 88px); padding:52px 22px; display:grid; place-items:center; }
     body.others-page .budget-card { width:min(986px,calc(100vw - 40px)); min-height:650px; padding:96px 52px 28px; border:5px solid rgba(126,161,179,.42); border-radius:72px; background:rgba(4,18,31,.64); box-shadow:0 30px 70px rgba(0,0,0,.42),inset 0 0 60px rgba(105,186,227,.1); backdrop-filter:blur(7px); position:relative; overflow:hidden; isolation:isolate; text-align:center; }
-    body.others-page .budget-card::before { content:''; position:absolute; inset:-10px; z-index:-2; background:url('public/assets/Data-Entry-Background.png') center/cover; filter:blur(4px); transform:scale(1.035); }
+    body.others-page .budget-card::before { content:''; position:absolute; inset:-10px; z-index:-2; background:url('./public/assets/backgrounds/data-entry-bg.png') center/cover; filter:blur(4px); transform:scale(1.035); }
     body.others-page .budget-card::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(rgba(5,32,48,.48),rgba(5,12,24,.72)); }
     body.others-page .budget-card h1 { margin:0 0 54px; font-size:32px; font-style:italic; letter-spacing:7px; }
     body.others-page .budget-control { width:min(650px,80vw); margin:0 auto; }
@@ -708,7 +708,7 @@
       scrollbar-gutter: stable;
       color: #fff;
       font-family: Arial, sans-serif;
-      background: #0879ad url('public/assets/Itinerary-background.png') center / cover fixed no-repeat;
+      background: #0879ad url('./public/assets/backgrounds/itinerary-bg.png') center / cover fixed no-repeat;
     }
 
     body.itinerary-page .topbar {

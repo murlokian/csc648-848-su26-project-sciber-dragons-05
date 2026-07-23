@@ -29,7 +29,7 @@ body {
 
   background-image:
     linear-gradient(rgba(5, 20, 40, 0.15), rgba(5, 20, 40, 0.5)),
-    url("public/assets/mountains-bg.jpg");
+    url("./public/assets/backgrounds/mountains-bg.jpg");
 
   background-size: cover;
   background-position: center;
@@ -608,13 +608,13 @@ input {
 .japan-card {
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25)),
-    url("public/assets/japan-heritage.jpg");
+    url("./public/assets/backgrounds/japan-heritage.jpg");
 }
 
 .canada-card {
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25)),
-    url("public/assets/canada-buildings.jpg");
+    url("./public/assets/backgrounds/canada-buildings.jpg");
 }
 
 .trip-label,

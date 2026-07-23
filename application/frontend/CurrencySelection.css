@@ -30,7 +30,7 @@ body {
 
   background-image:
     linear-gradient(rgba(5, 20, 40, 0.18), rgba(5, 20, 40, 0.48)),
-    url("https://cdn.pixabay.com/photo/2022/07/05/11/06/mountains-7302806_1280.jpg");
+    url("./public/assets/backgrounds/mountains-bg.jpg");
 
   background-size: cover;
   background-position: center;

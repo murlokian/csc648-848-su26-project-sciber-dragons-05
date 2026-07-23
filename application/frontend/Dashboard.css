@@ -27,7 +27,7 @@ body {
 
   background-image:
     linear-gradient(rgba(5, 20, 40, 0.15), rgba(5, 20, 40, 0.5)),
-    url("public/assets/mountains-bg.jpg");
+    url("./public/assets/backgrounds/mountains-bg.jpg");
 
   background-size: cover;
   background-position: center;
@@ -517,11 +517,11 @@ body {
 }
 
 .canada-img {
-  background-image: url("public/assets/canada-buildings.jpg");
+  background-image: url("./public/assets/backgrounds/canada-buildings.jpg");
 }
 
 .japan-img {
-  background-image: url("public/assets/japan-heritage.jpg");
+  background-image: url("./public/assets/backgrounds/japan-heritage.jpg");
 }
 
 /* fallback if img tags are used */
