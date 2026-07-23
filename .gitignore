@@ -6,6 +6,7 @@ dist/
 
 # system files 
 .DS_Store
+*.Identifier
 
 # env files
 .env
