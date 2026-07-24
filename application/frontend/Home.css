@@ -904,3 +904,55 @@ input {
     height: 180px;
   }
 }
+
+/* ==========================================================================
+   Mobile and Multi Browser compliance for navbar
+   ========================================================================== */
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column !important;
+    padding: 12px !important;
+    gap: 12px !important;
+    height: auto !important;
+    align-items: stretch !important;
+  }
+
+  .nav-logo {
+    text-align: center;
+    margin: 0 auto !important;
+  }
+
+  /* Target both potential search input wrappers from your navbars */
+  .search-box, .navbar-search {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+  }
+
+  .search-box input, .navbar-search input {
+    width: 100% !important;
+  }
+
+  .nav-links {
+    justify-content: space-around !important;
+    width: 100% !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem !important;
+    padding: 6px 8px !important;
+    flex-shrink: 0 !important; /* Fix Safari flex basis shrink layout differences */
+  }
+
+  .nav-links a span {
+    font-size: 0.85rem !important;
+  }
+
+  /* Profile buttons layout adjustments for mobile */
+  .profile-button, .user-menu {
+    align-self: center !important;
+    margin-top: 4px;
+  }
+}
