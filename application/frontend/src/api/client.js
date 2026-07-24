@@ -2,6 +2,27 @@ export const API_BASE_URL = (window.location.hostname === "localhost" || window.
     ? "http://localhost:3000/api"
     : "/api";
 
+// Shared fetch wrapper for every authenticated endpoint (trips, budgets,
+// groups, AI recommendations, ...). Attaches the JWT stored by auth.js and
+// unwraps the backend's global error shape ({ error: { message } }) into a
+// regular thrown Error so callers don't each need to know that shape.
+export async function authedFetch(path, options = {}) {
+    const token = localStorage.getItem("token");
+    const headers = { ...(options.headers || {}) };
+    if (token) {
+        headers.Authorization = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(data?.error?.message || `Request to ${path} failed with status ${response.status}`);
+    }
+
+    return data;
+}
+
 export async function fetchDestinationSuggestions(query) {
     const response = await fetch(`${API_BASE_URL}/destinations/search?q=${encodeURIComponent(query)}`);
 
