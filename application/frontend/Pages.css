@@ -370,3 +370,86 @@
 [hidden] { 
   display: none !important; 
 }
+
+/* ==========================================================================
+   Mobile and Multi page fix for smaller screens.
+   ========================================================================== */
+@media (max-width: 700px) {
+  /* Prevent horizontal layout bleeding on small phone screens */
+  body, 
+  .home-page, 
+  .expenses-page, 
+  .shared-trip-page {
+    overflow-x: hidden !important;
+  }
+
+  /* Tighten body container margins on an iPhone SE grid */
+  .home-card, 
+  .expenses-glass, 
+  .shared-trip-glass,
+  .panel {
+    padding: 16px !important;
+    margin: 12px 8px !important;
+    width: auto !important;
+    box-sizing: border-box;
+  }
+
+  /* Profile Fields Grid - Stack columns to 1fr single row */
+  .profile-fields {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  
+  .profile-header {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 14px !important;
+  }
+
+  .profile-avatar {
+    margin: 0 auto !important;
+  }
+
+  /* Currency Converter Form Layout Rules */
+  .currency-form {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+  }
+
+  .currency-field {
+    width: 100% !important;
+  }
+
+  .currency-field input, 
+  .currency-field select {
+    width: 100% !important;
+    box-sizing: border-box !important; /* Parity cross-browser width reset */
+  }
+
+  /* Rotate arrows to vertical format for stacked mobile layouts */
+  .currency-swap {
+    align-self: center !important;
+    transform: rotate(90deg) !important;
+    margin: 8px 0 !important;
+  }
+  
+  .currency-result {
+    font-size: 1.5rem !important;
+    text-align: center;
+  }
+
+  /* Lists View: Notifications, Documents, and General Rows */
+  .list-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding: 14px 4px !important;
+  }
+
+  .list-time {
+    align-self: flex-end !important;
+    font-size: 0.75rem !important;
+    margin-top: -4px;
+  }
+}
