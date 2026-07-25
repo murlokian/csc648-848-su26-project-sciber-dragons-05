@@ -713,3 +713,66 @@ body {
     gap: 5px;
   }
 }
+
+/* ==========================================================================
+   Mobile and Multi-Browser usability fix for content.
+   ========================================================================== */
+@media (max-width: 700px) {
+  /* Restructure main dual-column cards down into vertical format */
+  .dashboard-layout,
+  .bottom-grid {
+    grid-template-columns: 1fr !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    gap: 20px !important;
+  }
+
+  .dashboard-page {
+    padding: 24px 12px 60px !important;
+  }
+
+  .dashboard-card {
+    padding: 16px !important;
+    border-radius: 12px !important;
+  }
+
+  /* make multi-column metrics down into clear standalone lines */
+  .stats-grid,
+  .middle-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+
+  .stat-card {
+    min-height: auto !important;
+    padding: 16px !important;
+    gap: 12px;
+  }
+
+  .dashboard-card > h1 {
+    font-size: 2.2rem !important;
+    margin: 0 0 16px 0 !important;
+    text-align: center;
+  }
+
+  /* Fix data items clipping out on micro devices */
+  .progress-content {
+    flex-direction: column !important;
+    gap: 16px !important;
+    text-align: center;
+  }
+
+  /* Align imagery blocks horizontally */
+  .trip-row {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    text-align: center;
+  }
+
+  .trip-img,
+  .trip-row img {
+    width: 100% !important;
+    height: 140px !important;
+    margin: 0 auto;
+  }
+}

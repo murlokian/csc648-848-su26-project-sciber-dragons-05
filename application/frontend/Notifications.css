@@ -642,3 +642,68 @@ input {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   Mobile and Multi page browser fix removing breakpoint.
+   ========================================================================== */
+@media (max-width: 700px) {
+  .notifications-page {
+    padding: 24px 12px 60px !important;
+  }
+
+  .notifications-glass {
+    padding: 16px !important;
+    min-height: auto !important;
+    border-radius: 12px !important;
+  }
+
+  .notifications-header h1 {
+    font-size: 2.2rem !important;
+    text-align: center;
+  }
+
+  /* Twist multi-tab bar controls to load inside viewports */
+  .notification-tabs {
+    padding: 0 12px !important;
+    gap: 16px !important;
+    justify-content: center;
+  }
+
+  .notification-tabs button {
+    font-size: 1rem !important;
+  }
+
+  /* Show notification lists into single blocks */
+  .notification-item {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    padding: 16px !important;
+    text-align: center;
+  }
+
+  .sender-avatar {
+    margin: 0 auto !important;
+  }
+
+  .notification-heading {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+
+  .notification-time {
+    align-self: center !important;
+    margin-top: 2px;
+  }
+
+  /* Stack layout layers for shared card panels */
+  .shared-trip-content {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+    text-align: center;
+  }
+
+  .trip-date {
+    justify-content: center !important;
+  }
+}
