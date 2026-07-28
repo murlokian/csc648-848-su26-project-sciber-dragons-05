@@ -1,3 +1,7 @@
+html {
+    scroll-behavior: smooth; /*For smooth scrolling when clicking on anchor links*/
+}
+
 :root {
   --white: #ffffff;
   --teal: #6fe3e5;
@@ -18,19 +22,16 @@
 
 html, body {
     min-height: 100%;
-    height: auto;       /* Clears height lock-ups */
-    overflow-y: auto;   /* Enables continuous document flow vertical scrolling */
+    height: auto;       /* Removes the strict vertical screen trap */
+    overflow-y: auto;   /* Explicitly enables standard vertical document scrolling */
 }
 
 body {
   font-family: Arial, sans-serif;
   color: var(--white);
 
-  background-image:
-    linear-gradient(rgba(5, 20, 40, 0.15), rgba(5, 20, 40, 0.5)),
-    url("public/assets/mountains-bg.jpg");
-
   background-size: cover;
+  background-image: linear-gradient(rgba(5, 20, 40, 0.15), rgba(5, 20, 40, 0.5)), url("/assets/mountains-bg.jpg");
   background-position: center;
   background-repeat: no-repeat;
   background-attachment: fixed;
@@ -188,27 +189,24 @@ body {
 /* home page */
 .home-page {
     min-height: calc(100vh - 90px); 
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 40px 40px 70px; /* Reduced top padding since navbar is sticky now */
+    height: auto; 
+    display: block;                /* Changed from flex to block to allow natural document flow */
+    padding: 40px 40px 70px; 
 }
 
 /* main glass container*/
 .home-card {
-  width: 100%;
-  max-width: 1600px;
-
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-
-  background: var(--glass-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-
-  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.28);
-
-  padding: 22px 28px 32px;
+    width: 100%;
+    max-width: 1600px;
+    height: auto; 
+    margin: 0 auto;               /* Centers the glass panel card horizontally */
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 25px 55px rgba(0, 0, 0, 0.28);
+    padding: 22px 28px 32px;
 }
 
 .breadcrumb {
@@ -452,17 +450,9 @@ body {
   display: block;
 }
 
-.japan-card {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25)),
-    url("public/assets/japan-heritage.jpg");
-}
+.japan-card { background-image: linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25)), url("/assets/japan-heritage.jpg"); }
+.canada-card { background-image: linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25)), url("/assets/canada-buildings.jpg"); }
 
-.canada-card {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.25)),
-    url("public/assets/canada-buildings.jpg");
-}
 
 .trip-label,
 .create-label {
