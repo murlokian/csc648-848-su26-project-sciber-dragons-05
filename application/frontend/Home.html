@@ -69,7 +69,20 @@
       </a>
 
     </div>
-
+    <!-- Language dropdown -->
+<div class="language-menu">
+  <button type="button" class="lang-link" aria-haspopup="true" aria-expanded="false" id="langDropdownBtn">
+    <i class="fa-solid fa-earth-americas"></i> 
+    <span class="current-lang" id="activeLangLabel">English (US)</span> 
+    <i class="fa-solid fa-chevron-down lang-arrow"></i>
+  </button>
+  <div class="lang-dropdown" hidden id="langDropdownMenu">
+    <button type="button" data-locale="en-US" class="lang-item active">English (US)</button>
+    <button type="button" data-locale="en-GB" class="lang-item">English (UK)</button>
+    <button type="button" data-locale="en-AU" class="lang-item">English (AU)</button>
+    <button type="button" data-locale="es-ES" class="lang-item">Español</button>
+  </div>
+</div>
     <!-- profile dropdown -->
     <div class="user-menu">
 
