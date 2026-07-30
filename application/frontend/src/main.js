@@ -20,8 +20,7 @@ import { initConversionResults } from "./features/conversionResults.js";
 import { initTripWizardReset } from "./features/tripWizardReset.js";
 
 /**
- * M4 Localization Testing Engine
- * Hot-swaps UI text strings to validate structural fluidity and layout expansion constraints.
+ * Dictionary for US, UK and AU English plus Spanish including dialects in Mexico and Spain. 
  */
 const localeDictionary = {
   'en-US': {
@@ -31,7 +30,13 @@ const localeDictionary = {
     desc: "Plan trips, manage your budget, organize itineraries, and explore destinations all in one place.",
     recentTrips: "Recent Trips",
     emptyState: "No trips yet. Create your first trip.",
-    createNewTripCard: "Create a New Trip"
+    createNewTripCard: "Create a New Trip",
+    profileGuest: "Guest",
+    navHome: "Home", navDashboard: "Dashboard", navTrips: "Trips", navCurrency: "Currency",
+    cardCreateTitle: "Create Trip", cardCreateDesc: "Start planning a new travel experience.",
+    cardTrackTitle: "Track Expenses", cardTrackDesc: "Record spending against your budget.",
+    cardConvertTitle: "Convert Currency", cardConvertDesc: "Check travel costs in another currency.",
+    cardNotifTitle: "Notifications", cardNotifDesc: "View shared trips, documents, and updates."
   },
   'en-GB': {
     welcome: "Welcome Back,",
@@ -40,50 +45,91 @@ const localeDictionary = {
     desc: "Plan holidays, manage your budget, organise itineraries, and explore destinations all in one place.",
     recentTrips: "Recent Holidays",
     emptyState: "No holidays logged yet. Create your first holiday.",
-    createNewTripCard: "Create a New Holiday"
+    createNewTripCard: "Create a New Holiday",
+    profileGuest: "Guest",
+    navHome: "Home", navDashboard: "Dashboard", navTrips: "Holidays", navCurrency: "Currency",
+    cardCreateTitle: "Create Holiday", cardCreateDesc: "Start planning a new holiday experience.",
+    cardTrackTitle: "Track Expenditure", cardTrackDesc: "Record spending against your budget.",
+    cardConvertTitle: "Exchange Currency", cardConvertDesc: "Check holiday costs in another currency.",
+    cardNotifTitle: "Notifications", cardNotifDesc: "View shared holidays, documents, and updates."
   },
   'en-AU': {
-    welcome: "G'day Back,",
+    welcome: "Welcome Back,",
     traveler: "Traveller",
     tagline: "Where will your next holiday take you?",
     desc: "Plan holidays, manage your budget, organise itineraries, and explore destinations all in one place.",
     recentTrips: "Recent Trips",
     emptyState: "No trips sorted yet. Create your first holiday.",
-    createNewTripCard: "Create a New Trip"
+    createNewTripCard: "Create a New Trip",
+    profileGuest: "Guest",
+    navHome: "Home", navDashboard: "Dashboard", navTrips: "Trips", navCurrency: "Currency",
+    cardCreateTitle: "Create Trip", cardCreateDesc: "Start planning a new holiday experience.",
+    cardTrackTitle: "Track Expenses", cardTrackDesc: "Record spending against your budget.",
+    cardConvertTitle: "Convert Currency", cardConvertDesc: "Check travel costs in another currency.",
+    cardNotifTitle: "Notifications", cardNotifDesc: "View shared trips, documents, and updates."
   },
-  'es-ES': {
+    'es-MX': { 
     welcome: "Bienvenido de nuevo,",
     traveler: "Viajero",
     tagline: "¿A dónde te llevará tu próximo viaje?",
-    desc: "Planifica viajes, gasta tu presupuesto, organiza itinerarios y explora destinos, todo en un solo lugar.",
+    desc: "Planifica viajes, administra tu presupuesto, organiza itinerarios y explora destinos, todo en un solo lugar.",
     recentTrips: "Viajes Recientes",
     emptyState: "No hay viajes aún. Crea tu primer viaje.",
-    createNewTripCard: "Crear un Nuevo Viaje"
+    createNewTripCard: "Crear un Nuevo Viaje",
+    profileGuest: "Invitado", 
+    navHome: "Inicio", navDashboard: "Panel", navTrips: "Viajes", navCurrency: "Divisas",
+    cardCreateTitle: "Crear Viaje", cardCreateDesc: "Comienza a planificar una nueva experiencia.",
+    cardTrackTitle: "Gastar Presupuesto", cardTrackDesc: "Registra tus gastos frente al presupuesto.",
+    cardConvertTitle: "Convertir Divisas", cardConvertDesc: "Consulta costos en otras monedas.",
+    cardNotifTitle: "Notificaciones", cardNotifDesc: "Ver viajes compartidos y actualizaciones."
+  },
+    'es-ES': {
+    welcome: "Bienvenido de nuevo,",
+    traveler: "Viajero",
+    tagline: "¿A dónde te llevará tu próximo viaje?",
+    desc: "Planifica viajes, gestiona tu presupuesto, organiza itinerarios y explora destinos, todo en un solo lugar.",
+    recentTrips: "Viajes Recientes",
+    emptyState: "No hay viajes aún. Crea tu primer viaje.",
+    createNewTripCard: "Crear un Nuevo Viaje",
+    profileGuest: "Invitado",
+    navHome: "Inicio", navDashboard: "Escritorio", navTrips: "Viajes", navCurrency: "Moneda",
+    cardCreateTitle: "Crear Viaje", cardCreateDesc: "Comienza a planificar una nueva experiencia.",
+    cardTrackTitle: "Control de Costes", cardTrackDesc: "Registra tus costes frente al presupuesto.",
+    cardConvertTitle: "Cambiar Moneda", cardConvertDesc: "Consulta costes en otras monedas.",
+    cardNotifTitle: "Notificaciones", cardNotifDesc: "Ver viajes compartidos y actualizaciones."
   }
 };
 
+
+
 function applyLocalizationStrings(locale) {
-  const strings = localeDictionary[locale];
-  if (!strings) return;
+ const strings = localeDictionary[locale];
+ if (!strings) return;
+ 
+ // structural string swaps
+ const h1Block = document.querySelector('.welcome-text h1');
+ if (h1Block) h1Block.innerHTML = `${strings.welcome}<br><span>${strings.traveler}</span>`;
+ const taglineNode = document.querySelector('.tagline');
+ if (taglineNode) taglineNode.textContent = strings.tagline;
+ const descNode = document.querySelector('.description');
+ if (descNode) descNode.textContent = strings.desc;
+ const recentTripsHeading = document.querySelector('.recent-trips h2');
+ if (recentTripsHeading) recentTripsHeading.textContent = strings.recentTrips;
+ const emptyStateSpan = document.getElementById('trips_empty');
+ if (emptyStateSpan) emptyStateSpan.innerHTML = `<span>${strings.emptyState}</span>`;
+ const createTripLabel = document.querySelector('.create-label span');
+ if (createTripLabel) createTripLabel.textContent = strings.createNewTripCard;
 
-  const h1Block = document.querySelector('.welcome-text h1');
-  if (h1Block) h1Block.innerHTML = `${strings.welcome}<br><span>${strings.traveler}</span>`;
-
-  const taglineNode = document.querySelector('.tagline');
-  if (taglineNode) taglineNode.textContent = strings.tagline;
-
-  const descNode = document.querySelector('.description');
-  if (descNode) descNode.textContent = strings.desc;
-
-  const recentTripsHeading = document.querySelector('.recent-trips h2');
-  if (recentTripsHeading) recentTripsHeading.textContent = strings.recentTrips;
-
-  const emptyStateSpan = document.getElementById('trips_empty');
-  if (emptyStateSpan) emptyStateSpan.innerHTML = `<span>${strings.emptyState}</span>`;
-
-  const createTripLabel = document.querySelector('.create-label span');
-  if (createTripLabel) createTripLabel.textContent = strings.createNewTripCard;
+ //scanner handling all cards, nav links
+ document.querySelectorAll('[data-international]').forEach(element => {
+ const translationKey = element.getAttribute('data-international');
+ if (strings[translationKey]) {
+ element.textContent = strings[translationKey];
+ }
+ });
 }
+
+
 
 function initLocalizationEngine() {
   const btn = document.getElementById('langDropdownBtn');

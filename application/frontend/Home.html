@@ -45,30 +45,22 @@
         placeholder="Search destinations..."
         aria-label="Search VoyaGo">
     </div>
-
+<!-- Navigation -->
     <div class="nav-links">
+  <a href="./Home.html" class="active" aria-current="page">
+    <i class="fa-solid fa-house"></i> <span data-international="navHome">Home</span>
+  </a>
+  <a href="./Dashboard.html">
+    <i class="fa-solid fa-grip"></i> <span data-international="navDashboard">Dashboard</span>
+  </a>
+  <a href="./Trips.html">
+    <i class="fa-solid fa-umbrella-beach"></i> <span data-international="navTrips">Trips</span>
+  </a>
+  <a href="./Currency.html">
+    <i class="fa-solid fa-dollar-sign"></i> <span data-international="navCurrency">Currency</span>
+  </a>
+</div>
 
-      <a href="./Home.html" class="active" aria-current="page">
-        <i class="fa-solid fa-house"></i>
-        <span>Home</span>
-      </a>
-
-      <a href="./Dashboard.html">
-        <i class="fa-solid fa-grip"></i>
-        <span>Dashboard</span>
-      </a>
-
-      <a href="./Trips.html">
-        <i class="fa-solid fa-umbrella-beach"></i>
-        <span>Trips</span>
-      </a>
-
-      <a href="./Currency.html">
-        <i class="fa-solid fa-dollar-sign"></i>
-        <span>Currency</span>
-      </a>
-
-    </div>
     <!-- Language dropdown -->
 <div class="language-menu">
   <button type="button" class="lang-link" aria-haspopup="true" aria-expanded="false" id="langDropdownBtn">
@@ -80,8 +72,10 @@
     <button type="button" data-locale="en-US" class="lang-item active">English (US)</button>
     <button type="button" data-locale="en-GB" class="lang-item">English (UK)</button>
     <button type="button" data-locale="en-AU" class="lang-item">English (AU)</button>
-    <button type="button" data-locale="es-ES" class="lang-item">Español</button>
+    <button type="button" data-locale="es-MX" class="lang-item">Español (MX)</button>
+    <button type="button" data-locale="es-ES" class="lang-item">Español (ES)</button>
   </div>
+</div>
 </div>
     <!-- profile dropdown -->
     <div class="user-menu">
@@ -90,7 +84,7 @@
         <span class="profile-circle">
           <i class="fa-solid fa-user"></i>
         </span>
-        Guest
+        <span data-international="profileGuest">Guest</span> 
         <i class="fa-solid fa-chevron-down"></i>
       </button>
 
@@ -149,63 +143,36 @@
         <h2>Quick Access</h2>
 
         <div class="quick-grid">
-
           <a href="./Destination.html" class="quick-card">
-
-            <div class="quick-icon">
-              <i class="fa-solid fa-plane"></i>
-            </div>
-
+            <div class="quick-icon"><i class="fa-solid fa-plane"></i></div>
             <div>
-              <h3>Create Trip</h3>
-              <p>Start planning a new travel experience.</p>
+              <h3 data-international="cardCreateTitle">Create Trip</h3>
+              <p data-international="cardCreateDesc">Start planning a new travel experience.</p>
             </div>
-
           </a>
-
-          <!-- tripList.js rewrites this href with the most recent trip's id;
-               EnterExpenses needs one, and falls back to Trips.html when the
-               traveler has no trips yet. -->
           <a href="./Trips.html" class="quick-card" data-expenses-link>
-
-            <div class="quick-icon">
-              <i class="fa-solid fa-receipt"></i>
-            </div>
-
+            <div class="quick-icon"><i class="fa-solid fa-receipt"></i></div>
             <div>
-              <h3>Track Expenses</h3>
-              <p>Record spending against your budget.</p>
+              <h3 data-international="cardTrackTitle">Track Expenses</h3>
+              <p data-international="cardTrackDesc">Record spending against your budget.</p>
             </div>
-
           </a>
-
           <a href="./Currency.html" class="quick-card">
-
-            <div class="quick-icon">
-              <i class="fa-solid fa-money-bill-transfer"></i>
-            </div>
-
+            <div class="quick-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
             <div>
-              <h3>Convert Currency</h3>
-              <p>Check travel costs in another currency.</p>
+              <h3 data-international="cardConvertTitle">Convert Currency</h3>
+              <p data-international="cardConvertDesc">Check travel costs in another currency.</p>
             </div>
-
           </a>
-
           <a href="./Notifications.html" class="quick-card">
-
-            <div class="quick-icon">
-              <i class="fa-solid fa-bell"></i>
-            </div>
-
+            <div class="quick-icon"><i class="fa-solid fa-bell"></i></div>
             <div>
-              <h3>Notifications</h3>
-              <p>View shared trips, documents, and updates.</p>
+              <h3 data-international="cardNotifTitle">Notifications</h3>
+              <p data-international="cardNotifDesc">View shared trips, documents, and updates.</p>
             </div>
-
           </a>
-
         </div>
+
 
       </section>
 
